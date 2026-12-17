@@ -3,7 +3,7 @@
   function money(x){ return (x===null||x===undefined||isNaN(x))?'—':Number(x).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م'; }
   function pct(x){ return (x===null||x===undefined||isNaN(x))?'—':Number(x).toLocaleString('ar-EG',{maximumFractionDigits:2})+'%'; }
   function num(id){ var v=$(id).value; return v===''?null:+v; }
-  function blank(){ ['sell','profit','m2','mk2'].forEach(function(i){$(i).textContent='—'}); }
+  function blank(){ $('sell').textContent='اكتب التكلفة والهامش'; ['profit','m2','mk2'].forEach(function(i){$(i).textContent='—'}); }
   function calc1(){
     var cost=num('cost'), m=num('margin'), mode=$('mode').value;
     if(cost===null||m===null){ blank(); return; }
@@ -15,7 +15,7 @@
   }
   function calc2(){
     var c=+$('cost2').value, p=+$('price2').value;
-    $('mg').textContent = p?pct(marginFromPrice(c,p)):'—';
+    $('mg').textContent = p?pct(marginFromPrice(c,p)):'اكتب التكلفة والسعر';
     $('pf').textContent = p?money(p-c):'—';
     $('mu').textContent = c?pct(markupFromPrice(c,p)):'—';
   }
