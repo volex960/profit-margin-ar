@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة هامش الربح وسعر البيع — VIZORA</title>
+<meta name="description" content="احسب سعر البيع من التكلفة وهامش الربح، أو الهامش من السعر، مع ضريبة القيمة المضافة ونقطة التعادل.">
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1a1712;--muted:#6a6258;--line:#e8e1d6;--accent:#8a5a1f;--soft:#f7efe2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:700px;margin:0 auto;padding:16px 12px 40px}
+h1{font-size:1.3rem;margin:0 0 4px}
+header p{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.out{background:var(--soft);border-radius:12px;padding:12px;margin-top:10px}
+.big{font-size:1.5rem;font-weight:700;color:var(--accent)}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;padding:4px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}
+.note{color:var(--muted);font-size:.78rem;margin:10px 0 0}
+h2{font-size:1rem;margin:0 0 8px}
+@media(max-width:520px){.grid3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 data-cms="title">حاسبة هامش الربح وسعر البيع</h1>
+    <p data-cms="subtitle">من التكلفة لسعر البيع، أو من السعر للهامش — بالأرقام الحقيقية.</p>
+  </header>
+  <div class="ad-slot" data-slot="top"></div>
+
+  <div class="card">
+    <h2>من التكلفة لسعر البيع</h2>
+    <div class="grid3">
+      <div><label for="cost">التكلفة (ج.م)</label><input id="cost" type="number" inputmode="decimal" placeholder="60"></div>
+      <div><label for="margin">هامش الربح %</label><input id="margin" type="number" inputmode="decimal" placeholder="40"></div>
+      <div><label for="mode">الحساب</label><select id="mode"><option value="margin">هامش على السعر</option><option value="markup">زيادة على التكلفة</option></select></div>
+    </div>
+    <div class="out">
+      <div class="big" id="sell">—</div>
+      <div class="row"><span>الربح للوحدة</span><b id="profit">—</b></div>
+      <div class="row"><span>الهامش الفعلي</span><b id="m2">—</b></div>
+      <div class="row"><span>الزيادة على التكلفة</span><b id="mk2">—</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>من السعر للهامش</h2>
+    <div class="grid">
+      <div><label for="cost2">التكلفة (ج.م)</label><input id="cost2" type="number" inputmode="decimal" placeholder="60"></div>
+      <div><label for="price2">سعر البيع (ج.م)</label><input id="price2" type="number" inputmode="decimal" placeholder="100"></div>
+    </div>
+    <div class="out">
+      <div class="big" id="mg">—</div>
+      <div class="row"><span>ربح الوحدة</span><b id="pf">—</b></div>
+      <div class="row"><span>زيادة على التكلفة</span><b id="mu">—</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ضريبة القيمة المضافة</h2>
+    <div class="grid3">
+      <div><label for="vatp">النسبة %</label><input id="vatp" type="number" inputmode="decimal" value="14"></div>
+      <div><label for="vatprice">السعر (ج.م)</label><input id="vatprice" type="number" inputmode="decimal" placeholder="100"></div>
+      <div><label for="vatmode">السعر شامل؟</label><select id="vatmode"><option value="ex">غير شامل</option><option value="in">شامل الضريبة</option></select></div>
+    </div>
+    <div class="out">
+      <div class="row"><span>قبل الضريبة</span><b id="vnet">—</b></div>
+      <div class="row"><span>قيمة الضريبة</span><b id="vval">—</b></div>
+      <div class="row"><span>الإجمالي</span><b id="vgross">—</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>نقطة التعادل</h2>
+    <div class="grid">
+      <div><label for="fixed">المصاريف الثابتة الشهرية (ج.م)</label><input id="fixed" type="number" inputmode="decimal" placeholder="5000"></div>
+      <div><label for="unit">ربح الوحدة (ج.م)</label><input id="unit" type="number" inputmode="decimal" placeholder="16"></div>
+    </div>
+    <div class="out"><div class="big" id="be">—</div><p class="note" style="margin:4px 0 0">عدد الوحدات اللي تغطي مصاريفك الثابتة.</p></div>
+  </div>
+
+  <p class="note" data-cms="note">الحاسبة بتفترض إن التكلفة تشمل سعر الشراء بس. ضيف الشحن والتغليف والعمولة على التكلفة قبل الحساب عشان الهامش يطلع حقيقي.</p>
+  <div class="ad-slot" data-slot="bottom"></div>
+</div>
+<script src="app.js"></script>
+<script src="ui.js"></script>
+<script src="ads.config.js"></script><script src="ads.js"></script><script src="cms.js"></script>
+</body>
+</html>
